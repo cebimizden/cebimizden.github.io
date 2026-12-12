@@ -5,6 +5,7 @@
 <title>Cebimizden — Ödediğin fiyatın ne kadarı vergi?</title>
 <meta name="description" content="Bir ürünün fiyatındaki KDV ve ÖTV ile o parayı kazanırken maaştan kesilen vergi ve SGK payını hesapla.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%23f6a823'/%3E%3Ccircle cx='50' cy='50' r='41' fill='none' stroke='%230b0a09' stroke-width='2'/%3E%3Ctext x='50' y='70' font-size='56' font-weight='800' text-anchor='middle' font-family='Arial' fill='%230b0a09'%3E%E2%82%BA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
 <style>
 :root{--bg:#0f1722;--card:#17212f;--line:#263548;--tx:#eaf0f8;--mu:#93a3b8;--st:#ff5a4d;--ur:#3ddbb0;--ac:#ffc233;--ink:#0f1722;
@@ -15,7 +16,8 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
 .w{max-width:720px;margin:0 auto;padding:18px 18px 60px}
 header{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.logo{font-weight:800;font-size:26px;letter-spacing:-.04em}.logo b{color:var(--st)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:26px;letter-spacing:-.04em}.logo b{color:var(--st)}
+.logo svg{width:38px;height:38px;flex:none}
 .btn{font:600 15px inherit;font-family:inherit;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;background:var(--st);color:#fff}
 .btn.s{background:var(--card);color:var(--tx);border:1px solid var(--line)}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
@@ -49,7 +51,7 @@ dl{margin:0}dt{font-weight:600;font-size:18px;margin-top:18px}dd{margin:4px 0 0;
 </head>
 <body>
 <div class="w">
-<header><div class="logo">cebimizden<b>.</b></div><button class="btn s" id="addTop">+ Ürün ekle</button></header>
+<header><div class="logo"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#f6a823"/><circle cx="50" cy="50" r="41" fill="none" stroke="#0b0a09" stroke-width="2"/><text x="50" y="70" font-size="56" font-weight="800" text-anchor="middle" font-family="Arial,sans-serif" fill="#0b0a09">₺</text></svg>cebimizden<b>.</b></div><button class="btn s" id="addTop">+ Ürün ekle</button></header>
 <nav aria-label="Bölümler">
 <a href="#vitrin" data-t="vitrin">Vitrin</a><a href="#hesapla" data-t="hesapla">Hesapla</a><a href="#vergiler" data-t="vergiler">Vergiler</a><a href="#hikaye" data-t="hikaye">Hikâyenin tamamı</a>
 </nav>
@@ -96,7 +98,7 @@ dl{margin:0}dt{font-weight:600;font-size:18px;margin-top:18px}dd{margin:4px 0 0;
 <h2>Nasıl hesaplıyoruz?</h2>
 <p>1. Raftaki fiyattan KDV ve varsa ÖTV tutarını ayırıyoruz.</p>
 <p>2. O fiyatı net maaştan ödediğin için, aynı net tutarı sana vermek için işverenin ne kadar harcaması gerektiğini buluyoruz. Bunu net maaş ile işveren maliyeti arasındaki orandan çıkarıyoruz.</p>
-<p>3. İşveren maliyeti ile eline geçen arasındaki fark maaştan kesilen vergi ve primdir. Fiyattaki vergiyle toplayıp işverenin harcadığı tutara bölüyoruz. Çıkan yüzde, o ürün için cebinden devlete giden payı.</p>
+<p>3. İşveren maliyeti ile eline geçen arasındaki fark maaştan kesilen vergi ve primdir. Fiyattaki vergiyle toplayıp işverenin harcadığı tutara bölüyoruz. Çıkan yüzde, o ürün için cebinden devlete giden paydır.</p>
 <p class="note">Bu bir yaklaşık hesaptır. Gerçek yük; maaşına, vergi dilimine ve ürüne göre değişir. Cebimizden resmî bir kurum değildir.</p>
 </section>
 </div>
@@ -152,4 +154,4 @@ $("goCalc").onclick=$("addTop").onclick=function(){location.hash="hesapla";windo
 })();
 </script>
 </body>
-                                                           </html>
+       </html>

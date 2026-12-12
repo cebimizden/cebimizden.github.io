@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Cebimizden — Ödediğin fiyatın ne kadarı vergi?</title>
+<meta name="description" content="Bir ürünün fiyatındaki KDV ve ÖTV ile o parayı kazanırken maaştan kesilen vergi ve SGK payını hesapla.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<style>
+:root{--bg:#0f1722;--card:#17212f;--line:#263548;--tx:#eaf0f8;--mu:#93a3b8;--st:#ff5a4d;--ur:#3ddbb0;--ac:#ffc233;--ink:#0f1722;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:light){:root{--bg:#f4f6fa;--card:#fff;--line:#d9e0ea;--tx:#121a26;--mu:#56667c;--st:#d6322a;--ur:#0b9a76;--ac:#b97d00;--ink:#fff}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.55 "Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:720px;margin:0 auto;padding:18px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-weight:800;font-size:26px;letter-spacing:-.04em}.logo b{color:var(--st)}
+.btn{font:600 15px inherit;font-family:inherit;border:0;border-radius:12px;padding:12px 16px;cursor:pointer;background:var(--st);color:#fff}
+.btn.s{background:var(--card);color:var(--tx);border:1px solid var(--line)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+nav a{padding:8px 15px;border:1.5px solid var(--line);border-radius:99px;color:var(--mu);text-decoration:none;font-weight:600;font-size:15px}
+nav a.on{background:var(--st);border-color:var(--st);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+h1{font-size:clamp(36px,9vw,56px);line-height:1;letter-spacing:-.045em;font-weight:800;margin:26px 0 14px}
+h2{font-size:24px;letter-spacing:-.03em;margin:28px 0 10px}
+p{color:var(--mu);margin:0 0 14px}
+.lead{font-size:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.big{font-size:54px;font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--st)}
+.big small{font-size:18px;color:var(--mu);font-weight:600;letter-spacing:0;margin-left:6px}
+.bar{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:14px 0 8px;background:var(--line)}
+.bar i{display:block}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mu)}
+.lg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.cat{font-size:14px;color:var(--mu);font-weight:600}
+.t{font-size:21px;font-weight:600;letter-spacing:-.02em;margin:2px 0 8px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mu);margin:12px 0 5px}
+input,select{width:100%;font:inherit;font-size:17px;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.row:last-child{border:0}.row b{font-variant-numeric:tabular-nums}
+details{margin-top:14px;color:var(--mu);font-size:14px}summary{cursor:pointer;font-weight:600}
+.note{font-size:13px;color:var(--mu)}
+.sec{display:none}.sec.on{display:block}
+dl{margin:0}dt{font-weight:600;font-size:18px;margin-top:18px}dd{margin:4px 0 0;color:var(--mu)}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .5s ease}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><div class="logo">cebimizden<b>.</b></div><button class="btn s" id="addTop">+ Ürün ekle</button></header>
+<nav aria-label="Bölümler">
+<a href="#vitrin" data-t="vitrin">Vitrin</a><a href="#hesapla" data-t="hesapla">Hesapla</a><a href="#vergiler" data-t="vergiler">Vergiler</a><a href="#hikaye" data-t="hikaye">Hikâyenin tamamı</a>
+</nav>
+
+<section class="sec" id="vitrin">
+<h1>Ödediğin fiyatın ne kadarı vergi?</h1>
+<p class="lead">Rafta gördüğün fiyatın içinde KDV ve ÖTV saklı. Üstelik o parayı kazanırken maaşından da kesinti yapıldı. Asgari ücretli bir çalışan için, işverenin cebinden çıkan her liranın ne kadarının devlete gittiğini gösteriyoruz.</p>
+<button class="btn" id="goCalc" style="width:100%;padding:16px;font-size:17px">+ Ürününü ekle ya da hesapla</button>
+<h2>Örnek hesaplar</h2>
+<div id="cards"></div>
+<p class="note">Vitrindeki ürünler örnek fiyatlardır. Kendi ürününü ekleyerek gerçek fiyatla hesaplayabilirsin.</p>
+</section>
+
+<section class="sec" id="hesapla">
+<h1>Kendi ürününü hesapla</h1>
+<div class="card">
+<label for="nm">Ürün adı</label><input id="nm" placeholder="Örn. Erkek tişört">
+<label for="pr">Raftaki fiyat (₺, KDV dahil)</label><input id="pr" type="number" inputmode="decimal" min="0" placeholder="600">
+<div class="g"><div><label for="kd">KDV oranı</label><select id="kd"><option value="0.01">%1</option><option value="0.10">%10</option><option value="0.20" selected>%20</option></select></div>
+<div><label for="ot">ÖTV oranı (varsa, %)</label><input id="ot" type="number" inputmode="decimal" min="0" value="0"></div></div>
+<details><summary>Maaş varsayımları</summary>
+<div class="g"><div><label for="net">Net maaş (₺)</label><input id="net" type="number" value="28075.5"></div><div><label for="isv">İşverenin toplam maliyeti (₺)</label><input id="isv" type="number" value="38810"></div></div>
+<p class="note" style="margin-top:8px">Bu iki rakam asgari ücret içindir ve güncel değerlerle değiştirebilirsin. Aradaki fark; gelir vergisi, damga vergisi ve SGK primleri olarak devlete gider.</p></details>
+<div style="display:flex;gap:10px;margin-top:16px"><button class="btn" id="calc" style="flex:1">Hesapla</button><button class="btn s" id="addShow">Vitrine ekle</button></div>
+</div>
+<div id="res"></div>
+</section>
+
+<section class="sec" id="vergiler">
+<h1>Vergiler</h1>
+<dl>
+<dt>KDV (Katma Değer Vergisi)</dt><dd>Fiyata dahildir. Ürüne göre %1, %10 veya %20 uygulanır. Etikette ayrı yazmaz, ama ödediğin tutarın içindedir.</dd>
+<dt>ÖTV (Özel Tüketim Vergisi)</dt><dd>Akaryakıt, otomobil, tütün, alkol, bazı elektronik ve beyaz eşyada alınır. ÖTV’nin üzerine ayrıca KDV hesaplanır.</dd>
+<dt>Gelir vergisi</dt><dd>Maaşından aylık dilimlere göre kesilir. Kazandığın para eline geçmeden önce vergilendirilir.</dd>
+<dt>Damga vergisi</dt><dd>Maaştan binde 7,59 oranında kesilir.</dd>
+<dt>SGK ve işsizlik primleri</dt><dd>Çalışan payı maaştan, işveren payı işverenin cebinden ödenir. İkisi de “işverenin maliyeti” ile “net maaş” arasındaki farkın içindedir.</dd>
+</dl>
+<p class="note" style="margin-top:20px">Oranlar ve asgari ücret rakamları zamanla değişir. Karar vermeden önce Gelir İdaresi Başkanlığı ve SGK’nın güncel verilerini kontrol et.</p>
+</section>
+
+<section class="sec" id="hikaye">
+<h1>Hikâyenin tamamı</h1>
+<p class="lead">Bir ürüne verdiğin paranın vergisi iki kez alınıyor gibi görünür: önce kazanırken, sonra harcarken.</p>
+<h2>Nasıl hesaplıyoruz?</h2>
+<p>1. Raftaki fiyattan KDV ve varsa ÖTV tutarını ayırıyoruz.</p>
+<p>2. O fiyatı net maaştan ödediğin için, aynı net tutarı sana vermek için işverenin ne kadar harcaması gerektiğini buluyoruz. Bunu net maaş ile işveren maliyeti arasındaki orandan çıkarıyoruz.</p>
+<p>3. İşveren maliyeti ile eline geçen arasındaki fark maaştan kesilen vergi ve primdir. Fiyattaki vergiyle toplayıp işverenin harcadığı tutara bölüyoruz. Çıkan yüzde, o ürün için cebinden devlete giden payı.</p>
+<p class="note">Bu bir yaklaşık hesaptır. Gerçek yük; maaşına, vergi dilimine ve ürüne göre değişir. Cebimizden resmî bir kurum değildir.</p>
+</section>
+</div>
+
+<script>
+(function(){
+var TL=new Intl.NumberFormat("tr-TR",{style:"currency",currency:"TRY"});
+var items=[
+{n:"Temel gıda sepeti",c:"Gıda",p:100,k:.01,o:0},
+{n:"Paketli gıda",c:"Gıda",p:150,k:.10,o:0},
+{n:"Erkek tişört",c:"Giyim",p:600,k:.20,o:0},
+{n:"Akıllı telefon",c:"Elektronik",p:20000,k:.20,o:0}
+];
+function $(i){return document.getElementById(i)}
+function rate(){var n=+$("net").value,e=+$("isv").value;return(n>0&&e>n)?n/e:0.7234}
+function calc(p,k,o){
+var base=p/(1+k),kdv=p-base,otv=o>0?base-base/(1+o/100):0,t=kdv+otv,
+E=p/rate(),w=E-p,tot=t+w;
+return{p:p,t:t,kdv:kdv,otv:otv,E:E,w:w,tot:tot,pct:tot/E,clean:p-t}}
+function bar(r){
+var a=r.clean/r.E*100,b=r.t/r.E*100,c=r.w/r.E*100;
+return '<div class="bar" role="img" aria-label="Ürün %'+a.toFixed(0)+', fiyattaki vergi %'+b.toFixed(0)+', maaştan kesilen %'+c.toFixed(0)+'"><i style="width:'+a+'%;background:var(--ur)"></i><i style="width:'+b+'%;background:var(--st)"></i><i style="width:'+c+'%;background:var(--ac)"></i></div>'+
+'<div class="lg"><span style="--c:var(--ur)">Ürünün kendisi '+TL.format(r.clean)+'</span><span style="--c:var(--st)">Fiyatta '+TL.format(r.t)+'</span><span style="--c:var(--ac)">Maaştan '+TL.format(r.w)+'</span></div>'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function card(it){
+var r=calc(it.p,it.k,it.o);
+return '<div class="card"><div class="cat">'+esc(it.c)+'</div><div class="t">'+esc(it.n)+'</div>'+
+'<div class="big">%'+Math.round(r.pct*100)+'<small>devlete gidiyor</small></div>'+
+'<p style="margin:8px 0 0">Bu ürün için işverenin harcadığı '+TL.format(r.E)+' içinden '+TL.format(r.tot)+' devlete gidiyor.</p>'+bar(r)+'</div>'}
+function render(){$("cards").innerHTML=items.map(card).join("")}
+function read(){
+var p=+$("pr").value;if(!(p>0)){$("res").innerHTML='<div class="card">Önce raftaki fiyatı gir.</div>';return null}
+return{n:$("nm").value.trim()||"Ürünüm",c:"Senin eklediğin",p:p,k:+$("kd").value,o:+$("ot").value||0}}
+function show(){
+var it=read();if(!it)return;var r=calc(it.p,it.k,it.o);
+$("res").innerHTML='<div class="card"><div class="t">'+esc(it.n)+'</div><div class="big">%'+Math.round(r.pct*100)+'<small>devlete gidiyor</small></div>'+bar(r)+
+'<div style="margin-top:12px"><div class="row"><span>Raftaki fiyat</span><b>'+TL.format(r.p)+'</b></div>'+
+'<div class="row"><span>Fiyattaki KDV</span><b>'+TL.format(r.kdv)+'</b></div>'+
+(r.otv>0?'<div class="row"><span>Fiyattaki ÖTV</span><b>'+TL.format(r.otv)+'</b></div>':'')+
+'<div class="row"><span>Maaştan kesilen vergi ve prim</span><b>'+TL.format(r.w)+'</b></div>'+
+'<div class="row"><span>İşverenin harcadığı toplam</span><b>'+TL.format(r.E)+'</b></div>'+
+'<div class="row"><span>Devlete giden toplam</span><b>'+TL.format(r.tot)+'</b></div></div></div>'}
+function go(t){
+var ok=["vitrin","hesapla","vergiler","hikaye"];if(ok.indexOf(t)<0)t="vitrin";
+ok.forEach(function(s){$(s).classList.toggle("on",s===t)});
+document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.t===t)})}
+function route(){go(location.hash.replace("#",""))}
+window.addEventListener("hashchange",route);route();render();
+$("calc").onclick=show;
+$("addShow").onclick=function(){var it=read();if(!it)return;items.unshift(it);render();location.hash="vitrin";window.scrollTo(0,0)};
+$("goCalc").onclick=$("addTop").onclick=function(){location.hash="hesapla";window.scrollTo(0,0)};
+["net","isv"].forEach(function(i){$(i).addEventListener("input",function(){render();if($("pr").value)show()})});
+})();
+</script>
+</body>
+                                                           </html>
